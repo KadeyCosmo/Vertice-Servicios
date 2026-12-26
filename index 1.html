@@ -907,60 +907,6 @@ footer a {
     </p>
 
 </footer>
-
-<script>
-
-// FORMULARIO DE CONTACTO
-
-document.getElementById("formulario").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const nombre = document.getElementById("nombre").value;
-    const email = document.getElementById("email").value;
-    const telefono = document.getElementById("telefono").value;
-    const servicio = document.getElementById("servicio").value;
-    const mensaje = document.getElementById("mensaje").value;
-
-    const destino = "info@verticeservicios.es";
-
     
-document.getElementById("formulario").addEventListener("submit", function(e) {
-
-    e.preventDefault()
-
-    const nombre = document.getElementById("nombre").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const telefono = document.getElementById("telefono").value.trim();
-    const servicio = document.getElementById("servicio").value;
-    const mensaje = document.getElementById("mensaje").value.trim();
-
-    const destino = "luismiguelmolatalens@gmail.com";
-
-    const asunto = encodeURIComponent(
-        "Nueva solicitud de presupuesto - Vértice Servicios"
-    );
-
-    const cuerpo = encodeURIComponent(
-        "SOLICITUD DE PRESUPUESTO\n\n" +
-        "Nombre: " + nombre + "\n" +
-        "Correo electrónico: " + email + "\n" +
-        "Teléfono: " + telefono + "\n" +
-        "Servicio solicitado: " + servicio + "\n\n" +
-        "Descripción:\n" + mensaje
-    );
-
-    window.location.href =
-        "mailto:" + destino +
-        "?subject=" + asunto +
-        "&body=" + cuerpo;
-
-;
-
-
-;
-
-</script>
-
 </body>
 </html>}
