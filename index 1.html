@@ -824,47 +824,63 @@ footer a {
         </div>
 
         
-<form id="formulario"
-      action="https://formsubmit.com/luismiguelmolatalens@gmail.com"
-      method="POST">
 
-    <input type="hidden" name="_subject"
-           value="Nueva solicitud de presupuesto - Vértice Servicios">
+<form
+  id="formulario"
+  action="https://formspree.io/f/mljnaoqe"
+  method="POST"
+>
+  <input type="hidden" name="_subject" value="Nueva solicitud desde Vértice Servicios">
 
-    <input type="hidden" name="_template" value="table">
+  <label for="nombre">Nombre completo</label>
+  <input
+    type="text"
+    id="nombre"
+    name="nombre"
+    placeholder="Tu nombre"
+    required
+  >
 
-    <input type="hidden" name="_captcha" value="true">
+  <label for="email">Correo electrónico</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="tu@email.com"
+    required
+  >
 
-    <label for="nombre">Nombre completo</label>
-    <input type="text" id="nombre" name="Nombre" placeholder="Tu nombre" required>
+  <label for="telefono">Teléfono</label>
+  <input
+    type="tel"
+    id="telefono"
+    name="telefono"
+    placeholder="Tu teléfono"
+    required
+  >
 
-    <label for="email">Correo electrónico</label>
-    <input type="email" id="email" name="email" placeholder="Tu correo" required>
+  <label for="servicio">Servicio solicitado</label>
+  <select id="servicio" name="servicio" required>
+    <option value="">Selecciona un servicio</option>
+    <option value="Limpieza de viviendas">Limpieza de viviendas</option>
+    <option value="Limpieza de oficinas">Limpieza de oficinas</option>
+    <option value="Limpieza de locales">Limpieza de locales</option>
+    <option value="Limpieza de trasteros">Limpieza de trasteros</option>
+    <option value="Limpieza a fondo">Limpieza a fondo</option>
+    <option value="Otro">Otro</option>
+  </select>
 
-    <label for="telefono">Teléfono</label>
-    <input type="tel" id="telefono" name="Teléfono" placeholder="Tu teléfono">
+  <label for="mensaje">Cuéntanos qué necesitas</label>
+  <textarea
+    id="mensaje"
+    name="mensaje"
+    placeholder="Describe brevemente el servicio que necesitas..."
+    required
+  ></textarea>
 
-    <label for="servicio">Servicio que necesitas</label>
-    <select id="servicio" name="Servicio solicitado" required>
-        <option value="">Selecciona un servicio</option>
-        <option>Limpieza de viviendas</option>
-        <option>Limpieza de oficinas</option>
-        <option>Limpieza de trasteros</option>
-        <option>Limpieza a fondo</option>
-        <option>Limpieza de locales</option>
-        <option>Servicio personalizado</option>
-    </select>
-
-    <label for="mensaje">Cuéntanos qué necesitas</label>
-    <textarea id="mensaje" name="Mensaje"
-              placeholder="Describe el espacio y el servicio..."
-              required></textarea>
-
-    <button type="submit" class="boton">
-        Enviar solicitud
-    </button>
-
+  <button type="submit">Enviar solicitud</button>
 </form>
+
 
 
     </div>
