@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vértice Servicios | Limpieza Profesional</title>
+
+<meta name="description" content="Vértice Servicios. Limpieza profesional de viviendas, oficinas, trasteros y locales. Solicita tu presupuesto personalizado.">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #263445;
+    line-height: 1.6;
+}
+
+:root {
+    --azul: #123b63;
+    --azul-claro: #1d5b8c;
+    --verde: #20b89a;
+    --blanco: #ffffff;
+    --gris: #64748b;
+}
+
+/* CABECERA */
+
+header {
+    background: var(--blanco);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--azul);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--verde);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--azul);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--verde);
+}
+
+.boton {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #15977e;
+    transform: translateY(-2px);
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    color: white;
+    background:
+    linear-gradient(110deg,
+    rgba(13,42,72,0.96),
+    rgba(20,83,115,0.75)),
+    url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--verde);
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 35px;
+    color: #e3edf5;
+}
+
+.hero .boton {
+    margin-right: 12px;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 90px 8%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.titulo h2 {
+    font-size: 36px;
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.titulo p {
+    color: var(--gris);
+    max-width: 650px;
+    margin: auto;
+}
+
+.subrayado {
+    width: 65px;
+    height: 5px;
+    background: var(--verde);
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+/* SERVICIOS */
+
+.servicios {
+    background: white;
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tarjeta {
+    background: #f7fafc;
+    padding: 35px;
+    border-radius: 15px;
+    transition: 0.3s;
+    border: 1px solid #e6edf2;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(18,59,99,0.1);
+}
+
+.icono {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.tarjeta h3 {
+    color: var(--azul);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    color: var(--gris);
+}
+
+/* SOBRE NOSOTROS */
+
+.sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.sobre img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    max-height: 450px;
+}
+
+.sobre h2 {
+    font-size: 36px;
+    color: var(--azul);
+    margin-bottom: 20px;
+}
+
+.sobre p {
+    color: var(--gris);
+    margin-bottom: 18px;
+}
+
+.lista {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.lista li {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.lista li::before {
+    content: "✓ ";
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* VENTAJAS */
+
+.ventajas {
+    background: var(--azul);
+    color: white;
+}
+
+.ventajas .titulo h2 {
+    color: white;
+}
+
+.ventajas .titulo p {
+    color: #d3e2ef;
+}
+
+.grid-ventajas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.ventaja {
+    padding: 20px;
+}
+
+.ventaja h3 {
+    margin: 15px 0;
+    font-size: 21px;
+}
+
+.ventaja p {
+    color: #d3e2ef;
+}
+
+/* PRESUPUESTO */
+
+.presupuesto {
+    text-align: center;
+    background: #eaf5f5;
+}
+
+.presupuesto h2 {
+    color: var(--azul);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.presupuesto p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: var(--gris);
+}
+
+/* CONTACTO */
+
+.contacto {
+    background: white;
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contacto-info h3 {
+    color: var(--azul);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contacto-info p {
+    margin-bottom: 20px;
+    color: var(--gris);
+}
+
+.contacto-info a {
+    color: var(--azul-claro);
+    text-decoration: none;
+}
+
+form {
+    background: #f5f8fb;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #d5dee7;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid var(--verde);
+    border-color: transparent;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #0c2945;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #bdcede;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--verde);
+    text-decoration: none;
+}
+
+/* MÓVILES */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .grid-servicios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-ventajas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre,
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .grid-servicios,
+    .grid-ventajas {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero .boton {
+        margin: 8px 0;
+    }
+
+    .titulo h2,
+    .sobre h2,
+    .presupuesto h2 {
+        font-size: 29px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CABECERA -->
+
+<header>
+
+    <a href="#inicio" class="logo">
+        VÉRTICE <span>SERVICIOS</span>
+    </a>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <h1>
+            Limpieza profesional.<br>
+            <span>Espacios impecables.</span>
+        </h1>
+
+        <p>
+            En Vértice Servicios cuidamos cada espacio
+            como si fuera nuestro. Ofrecemos soluciones
+            de limpieza para hogares, oficinas, trasteros
+            y mucho más.
+        </p>
+
+        <a href="#servicios" class="boton">
+            Descubre nuestros servicios
+        </a>
+
+        <a href="#contacto" class="boton">
+            Solicitar presupuesto
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="servicios" id="servicios">
+
+    <div class="titulo">
+
+        <h2>Nuestros servicios</h2>
+
+        <div class="subrayado"></div>
+
+        <p>
+            Soluciones de limpieza adaptadas a cada
+            espacio, necesidad y cliente.
+        </p>
+
+    </div>
+
+    <div class="grid-servicios">
+
+        <div class="tarjeta">
+
+            <div class="icono">🏠</div>
+
+            <h3>Limpieza de viviendas</h3>
+
+            <p>
+                Limpieza de casas y pisos, mantenimiento
+                general, baños, cocinas, suelos y superficies.
+                Ideal para mantener tu hogar limpio y ordenado.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">🏢</div>
+
+            <h3>Limpieza de oficinas</h3>
+
+            <p>
+                Higiene y mantenimiento de espacios de trabajo.
+                Limpieza de escritorios, zonas comunes,
+                salas, baños y superficies.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">📦</div>
+
+            <h3>Limpieza de trasteros</h3>
+
+            <p>
+                Limpieza y acondicionamiento de trasteros,
+                garajes y espacios de almacenamiento.
+                Recupera un espacio limpio y funcional.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">🧹</div>
+
+            <h3>Limpiezas a fondo</h3>
+
+            <p>
+                Limpieza intensiva de espacios que necesitan
+                una atención especial, llegando a los rincones
+                y superficies que requieren más trabajo.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">🏬</div>
+
+            <h3>Limpieza de locales</h3>
+
+            <p>
+                Mantenimiento y limpieza de establecimientos,
+                pequeños negocios y espacios comerciales
+                para ofrecer una imagen cuidada.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">✨</div>
+
+            <h3>Servicios personalizados</h3>
+
+            <p>
+                ¿Necesitas algo diferente?
+                Nos adaptamos a tus necesidades para ofrecer
+                una solución de limpieza adecuada a tu espacio.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOBRE NOSOTROS -->
+
+<section id="nosotros">
+
+    <div class="sobre">
+
+        <div>
+
+            <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85"
+            alt="Profesional realizando tareas de limpieza"
+            >
+
+        </div>
+
+        <div>
+
+            <h2>Vértice Servicios</h2>
+
+            <p>
+                Somos una empresa dedicada a ofrecer
+                soluciones de limpieza y mantenimiento
+                para hogares, empresas y espacios
+                particulares.
+            </p>
+
+            <p>
+                Nuestro objetivo es proporcionar un servicio
+                de calidad, con atención al detalle y una
+                respuesta adaptada a cada cliente.
+            </p>
+
+            <p>
+                Creemos que un espacio limpio y cuidado
+                mejora el bienestar, la comodidad y la
+                imagen de cualquier entorno.
+            </p>
+
+            <ul class="lista">
+
+                <li>Atención personalizada</li>
+
+                <li>Flexibilidad horaria</li>
+
+                <li>Compromiso con cada servicio</li>
+
+                <li>Presupuestos adaptados</li>
+
+            </ul>
+
+            <a href="#contacto" class="boton">
+                Contactar con nosotros
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VENTAJAS -->
+
+<section class="ventajas" id="ventajas">
+
+    <div class="titulo">
+
+        <h2>¿Por qué elegirnos?</h2>
+
+        <div class="subrayado"></div>
+
+        <p>
+            Queremos que cada cliente disfrute
+            de un servicio cómodo, profesional y de confianza.
+        </p>
+
+    </div>
+
+    <div class="grid-ventajas">
+
+        <div class="ventaja">
+
+            <div class="icono">🤝</div>
+
+            <h3>Confianza</h3>
+
+            <p>
+                Trato cercano y compromiso con
+                cada cliente.
+            </p>
+
+        </div>
+
+        <div class="ventaja">
+
+            <div class="icono">⭐</div>
+
+            <h3>Calidad</h3>
+
+            <p>
+                Atención al detalle y cuidado
+                de cada espacio.
+            </p>
+
+        </div>
+
+        <div class="ventaja">
+
+            <div class="icono">⏰</div>
+
+            <h3>Flexibilidad</h3>
+
+            <p>
+                Buscamos adaptarnos a tus
+                horarios y necesidades.
+            </p>
+
+        </div>
+
+        <div class="ventaja">
+
+            <div class="icono">💬</div>
+
+            <h3>Atención personal</h3>
+
+            <p>
+                Escuchamos tus necesidades
+                antes de ofrecer una solución.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRESUPUESTO -->
+
+<section class="presupuesto">
+
+    <h2>¿Necesitas un espacio impecable?</h2>
+
+    <p>
+        Cuéntanos qué necesitas y te prepararemos
+        una propuesta adaptada a tu espacio,
+        tus necesidades y tu presupuesto.
+    </p>
+
+    <a href="#contacto" class="boton">
+        Solicitar presupuesto gratuito
+    </a>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contacto" id="contacto">
+
+    <div class="titulo">
+
+        <h2>Contacta con nosotros</h2>
+
+        <div class="subrayado"></div>
+
+        <p>
+            Estamos aquí para ayudarte.
+            Solicita información o un presupuesto
+            sin compromiso.
+        </p>
+
+    </div>
+
+    <div class="contacto-grid">
+
+        <div class="contacto-info">
+
+            <h3>Vértice Servicios</h3>
+
+            <p>
+                <strong>📞 Teléfono:</strong><br>
+                <a href="tel:+34635520310">
+                    635 520 310
+                </a>
+            </p>
+
+            <p>
+                <strong>✉️ Correo electrónico:</strong><br>
+                <a href="mailto:luismiguelmolatalens@gmail.com?subject=Consulta%20V%C3%A9rtice%20Servicios">
+                 luismiguelmolatalens@gmail.com
+            </a>
+            </p>
+
+            <p>
+                <strong>📍 Zona de servicio:</strong><br>
+                Valencia
+            </p>
+
+            <p>
+                <strong>🕒 Horario:</strong><br>
+                Atención mediante cita previa.
+            </p>
+
+            <p>
+                Ponte en contacto con nosotros y
+                encontraremos la mejor solución
+                para tus necesidades de limpieza.
+            </p>
+
+        </div>
+
+        <form id="formulario">
+
+            <label for="nombre">Nombre completo</label>
+
+            <input
+            type="text"
+            id="nombre"
+            placeholder="Tu nombre"
+            required
+            >
+
+            <label for="email">Correo electrónico</label>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Tu correo"
+            required
+            >
+
+            <label for="telefono">Teléfono</label>
+
+            <input
+            type="tel"
+            id="telefono"
+            placeholder="Tu teléfono"
+            >
+
+            <label for="servicio">Servicio que necesitas</label>
+
+            <select id="servicio" required>
+
+                <option value="">Selecciona un servicio</option>
+
+                <option>Limpieza de viviendas</option>
+
+                <option>Limpieza de oficinas</option>
+
+                <option>Limpieza de trasteros</option>
+
+                <option>Limpieza a fondo</option>
+
+                <option>Limpieza de locales</option>
+
+                <option>Servicio personalizado</option>
+
+            </select>
+
+            <label for="mensaje">Cuéntanos qué necesitas</label>
+
+            <textarea
+            id="mensaje"
+            placeholder="Describe el espacio y el servicio..."
+            required
+            ></textarea>
+
+            <button type="submit" class="boton">
+                Enviar solicitud
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <h2>VÉRTICE <span style="color:#20b89a">SERVICIOS</span></h2>
+
+    <p>
+        Limpieza profesional. Espacios impecables.
+    </p>
+
+    <p>
+        © 2026 Vértice Servicios.
+        Todos los derechos reservados.
+    </p>
+
+    <p>
+        <a href="#inicio">Volver arriba ↑</a>
+    </p>
+
+</footer>
+
+<script>
+
+// FORMULARIO DE CONTACTO
+
+document.getElementById("formulario").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const email = document.getElementById("email").value;
+    const telefono = document.getElementById("telefono").value;
+    const servicio = document.getElementById("servicio").value;
+    const mensaje = document.getElementById("mensaje").value;
+
+    const destino = "info@verticeservicios.es";
+
+    
+document.getElementById("formulario").addEventListener("submit", function(e) {
+
+    e.preventDefault()
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const servicio = document.getElementById("servicio").value;
+    const mensaje = document.getElementById("mensaje").value.trim();
+
+    const destino = "luismiguelmolatalens@gmail.com";
+
+    const asunto = encodeURIComponent(
+        "Nueva solicitud de presupuesto - Vértice Servicios"
+    );
+
+    const cuerpo = encodeURIComponent(
+        "SOLICITUD DE PRESUPUESTO\n\n" +
+        "Nombre: " + nombre + "\n" +
+        "Correo electrónico: " + email + "\n" +
+        "Teléfono: " + telefono + "\n" +
+        "Servicio solicitado: " + servicio + "\n\n" +
+        "Descripción:\n" + mensaje
+    );
+
+    window.location.href =
+        "mailto:" + destino +
+        "?subject=" + asunto +
+        "&body=" + cuerpo;
+
+;
+
+
+;
+
+</script>
+
+</body>
+</html>}
